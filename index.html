@@ -62,10 +62,14 @@ section{padding:60px 0;}
 .sec-head h2{font-size:32px;font-weight:800;color:var(--coffee);margin:6px 0 10px;}
 .sec-head p{color:var(--muted);max-width:660px;margin:0 auto;}
 
-.filters{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:32px;}
-.filters button{border:1.5px solid var(--line);background:#fff;color:var(--ink);padding:8px 18px;border-radius:22px;font-size:14px;font-weight:600;cursor:pointer;transition:.15s;}
-.filters button:hover{border-color:var(--coral);color:var(--coral);}
-.filters button.active{background:var(--coffee);border-color:var(--coffee);color:#fff;}
+.obj-tools{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:30px;max-width:780px;margin-left:auto;margin-right:auto;}
+.obj-tools input,.obj-tools select{padding:10px 14px;border:1.5px solid var(--line);border-radius:12px;font-size:14px;color:var(--ink);background:#fff;}
+.obj-tools input{flex:1;min-width:200px;}
+.obj-tools select{cursor:pointer;}
+.obj-tools input:focus,.obj-tools select:focus{outline:none;border-color:var(--coral);}
+.more-wrap{text-align:center;margin-top:28px;}
+.more-btn{background:var(--coffee);color:#fff;border:none;padding:12px 30px;border-radius:26px;font-weight:700;font-size:15px;cursor:pointer;}
+.more-btn:hover{background:var(--coffee2);}
 
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
 .card{background:var(--card);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);transition:.25s;display:flex;flex-direction:column;border:1px solid var(--line);}
@@ -206,17 +210,13 @@ footer .disc{color:#9c8674;margin-top:6px;font-size:12px;}
       <h2>目前在售好房</h2>
       <p>以下物件皆為本週在售，價格、格局、編號齊全，歡迎點選 LINE 或來電預約看房。</p>
     </div>
-    <div class="filters" id="filters">
-      <button class="active" data-zone="全部">全部</button>
-      <button data-zone="西屯區">西屯區</button>
-      <button data-zone="北屯區">北屯區</button>
-      <button data-zone="西區">西區</button>
-      <button data-zone="東區">東區</button>
-      <button data-zone="太平區">太平區</button>
-      <button data-zone="潭子區">潭子區</button>
-      <button data-zone="建地">建地</button>
+    <div class="obj-tools">
+      <input type="text" id="search" placeholder="🔍 搜尋案名、路段、社區…">
+      <select id="zoneSel"><option value="">全部區域</option></select>
+      <select id="typeSel"><option value="">全部類型</option></select>
     </div>
     <div class="grid" id="grid"></div>
+    <div class="more-wrap"><button class="more-btn" id="moreBtn" style="display:none;">顯示更多</button></div>
   </div>
 </section>
 
@@ -309,51 +309,68 @@ footer .disc{color:#9c8674;margin-top:6px;font-size:12px;}
 </footer>
 
 <script>
-const objects = [
-  {no:'0307462', name:'水湳12米面寬住二建地', price:'2,838萬', n:2838, ping:'地坪 41.75 坪', layout:'住二建地', zone:'西屯區', type:'建地', addr:'台中市西屯區皇城街', img:'images/img1.jpg'},
-  {no:'0161380', name:'國聚之丘三房高樓視野戶', price:'1,988萬', n:1988, ping:'48.32 坪', layout:'3房2廳2衛', zone:'北屯區', type:'大樓', addr:'台中市北屯區梅川南街', img:'images/img3.jpg'},
-  {no:'0161393', name:'東區泓瑞拉拉漾全新3房平車邊間', price:'1,868萬', n:1868, ping:'43.95 坪', layout:'3房2廳2衛', zone:'東區', type:'大樓', addr:'台中市東區東英三街', img:'images/img10.jpg'},
-  {no:'0949448', name:'大鵬新城逢甲生活圈三房', price:'1,575萬', n:1575, ping:'56.57 坪', layout:'3房2廳2衛', zone:'西屯區', type:'大樓', addr:'台中市西屯區逢大路', img:'images/img2.jpg'},
-  {no:'1956105', name:'順天豐華洲際漢神高樓景觀兩房', price:'1,488萬', n:1488, ping:'36.81 坪', layout:'2房2廳1衛', zone:'潭子區', type:'大樓', addr:'台中市潭子區潭富路二段', img:'images/img7.jpg'},
-  {no:'1956104', name:'公益向上五期大坪數頂樓宅', price:'1,188萬', n:1188, ping:'44.70 坪', layout:'2房2廳2衛', zone:'西區', type:'華廈', addr:'台中市西區大同街', img:'images/img4.jpg'},
-  {no:'0181806', name:'太平臨路精美透天', price:'1,058萬', n:1058, ping:'23.47 坪', layout:'4房2廳3衛', zone:'太平區', type:'透天', addr:'台中市太平區德興街', img:'images/img6.jpg'},
-  {no:'0181804', name:'富寶富堂三房', price:'1,038萬', n:1038, ping:'39.09 坪', layout:'3房2廳3衛', zone:'太平區', type:'大樓', addr:'台中市太平區鵬儀路', img:'images/img9.jpg'},
-  {no:'1902569', name:'北太平三房平車次頂戶', price:'998萬', n:998, ping:'37.57 坪', layout:'3房2廳2衛', zone:'太平區', type:'華廈', addr:'台中市太平區溪洲路', img:'images/img5.jpg'},
-  {no:'0161383', name:'太平東平商圈裝潢電梯美三房', price:'758萬', n:758, ping:'45.51 坪', layout:'3房2廳2衛', zone:'太平區', type:'華廈', addr:'台中市太平區中和街', img:'images/img8.jpg'},
-];
-
+let objects = [];
+let filtered = [];
+let shown = 24;
+let curZone = '', curType = '', curSearch = '';
 const grid = document.getElementById('grid');
-const filters = document.getElementById('filters');
-let curZone = '全部';
+
+function fmtPrice(p){ const n = Number(p); return isNaN(n) ? p : n.toLocaleString(); }
+
+async function loadObjects(){
+  try{ const r = await fetch('objects_data.json'); objects = await r.json(); }
+  catch(e){ objects = []; }
+  buildFilters();
+  applyFilter();
+}
+function buildFilters(){
+  const zones = [...new Set(objects.map(o=>o.zone))].filter(Boolean).sort();
+  const types = [...new Set(objects.map(o=>o.type))].filter(Boolean);
+  document.getElementById('zoneSel').innerHTML = '<option value="">全部區域</option>' + zones.map(z=>`<option value="${z}">${z}</option>`).join('');
+  document.getElementById('typeSel').innerHTML = '<option value="">全部類型</option>' + types.map(t=>`<option value="${t}">${t}</option>`).join('');
+}
+function applyFilter(){
+  filtered = objects.filter(o => {
+    if(curZone && o.zone !== curZone) return false;
+    if(curType && o.type !== curType) return false;
+    if(curSearch){ const q = curSearch.toLowerCase(); if(!((o.name||'')+' '+(o.addr||'')).toLowerCase().includes(q)) return false; }
+    return true;
+  });
+  shown = 24;
+  renderObjects();
+}
 function renderObjects(){
-  const list = objects.filter(o => curZone === '全部' ? true : (curZone === '建地' ? o.type === '建地' : o.zone === curZone));
-  if(!list.length){ grid.innerHTML = '<div class="empty">此分類暫無物件，歡迎 LINE 洽詢更多案件。</div>'; return; }
-  grid.innerHTML = list.map(o => `
-    <div class="card">
+  const list = filtered.slice(0, shown);
+  const more = document.getElementById('moreBtn');
+  if(!list.length){ grid.innerHTML = '<div class="empty">沒有符合的物件，換個關鍵字或 LINE 洽詢。</div>'; more.style.display='none'; return; }
+  grid.innerHTML = list.map(o => {
+    const ping = o.ping ? `<span>${o.ping} 坪</span>` : '';
+    const layout = o.layout ? `<span>${o.layout}</span>` : '';
+    return `<div class="card">
       <div class="thumb">
-        <span class="type-tag">${o.type}</span><span class="zone-tag">${o.zone}</span>
+        <span class="type-tag">${o.type||'物件'}</span><span class="zone-tag">${o.zone||''}</span>
         <img src="${o.img}" alt="${o.name}" loading="lazy" onerror="this.style.display='none'">
       </div>
       <div class="body">
         <div class="name">${o.name}</div>
-        <div class="price">${o.price}<small> 總價</small></div>
-        <div class="specs"><span>${o.ping}</span><span>${o.layout}</span></div>
-        <div class="meta"><span class="addr">📍 ${o.addr}</span><span class="no">物件編號 ${o.no}</span></div>
+        <div class="price">${fmtPrice(o.price)}<small> 萬</small></div>
+        <div class="specs">${ping}${layout}</div>
+        <div class="meta"><span class="addr">📍 ${o.addr||''}</span><span class="no">物件編號 ${o.no}</span></div>
         <div class="card-actions">
           <a class="line" href="https://line.me/ti/p/james.cho" target="_blank">LINE 洽詢</a>
           <a class="tel" href="tel:0936321283">來電看房</a>
         </div>
       </div>
-    </div>`).join('');
+    </div>`;
+  }).join('');
+  more.style.display = filtered.length > shown ? 'inline-block' : 'none';
+  more.textContent = `顯示更多（還有 ${filtered.length - shown} 筆）`;
 }
-filters.addEventListener('click', e => {
-  const b = e.target.closest('button'); if(!b) return;
-  curZone = b.dataset.zone;
-  filters.querySelectorAll('button').forEach(x => x.classList.remove('active'));
-  b.classList.add('active');
-  renderObjects();
-});
-renderObjects();
+document.getElementById('search').addEventListener('input', e => { curSearch = e.target.value.trim(); applyFilter(); });
+document.getElementById('zoneSel').addEventListener('change', e => { curZone = e.target.value; applyFilter(); });
+document.getElementById('typeSel').addEventListener('change', e => { curType = e.target.value; applyFilter(); });
+document.getElementById('moreBtn').addEventListener('click', () => { shown += 24; renderObjects(); });
+loadObjects();
 
 let priceData = null;
 async function loadPrice(){
