@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>樂咖周宏昇｜台中房仲｜永慶不動產-市政中心店</title>
+<meta name="description" content="台中房仲周宏昇（樂咖）——顧客的事就是我的事，誠信是王道。精選在售物件、實價登錄行情、買房需求問卷，歡迎 LINE 洽詢。">
+<style>
+:root{
+  --coffee:#6b4a35;
+  --coffee2:#8a6148;
+  --coral:#e0763f;
+  --coral2:#ef8d56;
+  --amber:#e0a83c;
+  --cream:#faf5ec;
+  --card:#fffefc;
+  --ink:#3a2c22;
+  --muted:#9a8673;
+  --line:#eee4d6;
+  --radius:16px;
+  --shadow:0 4px 20px rgba(107,74,53,.10);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;background:var(--cream);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased;}
+a{text-decoration:none;color:inherit;}
+img{display:block;max-width:100%;}
+.container{max-width:1120px;margin:0 auto;padding:0 20px;}
+
+header{position:sticky;top:0;z-index:50;background:rgba(250,245,236,.93);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px;}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;color:var(--coffee);}
+.logo .badge{background:var(--coral);color:#fff;border-radius:12px;width:38px;height:38px;display:flex;align-items:center;justify-content:center;font-size:17px;}
+.logo small{display:block;font-weight:500;font-size:11px;color:var(--muted);letter-spacing:.5px;}
+.nav-links{display:flex;gap:22px;align-items:center;}
+.nav-links a{font-size:15px;font-weight:600;color:var(--ink);padding:6px 2px;}
+.nav-links a:hover{color:var(--coral);}
+.nav-cta{background:var(--coral);color:#fff;font-weight:700;padding:9px 18px;border-radius:24px;font-size:14px;box-shadow:0 3px 12px rgba(224,118,63,.35);}
+.nav-cta:hover{background:var(--coral2);}
+
+.hero{background:linear-gradient(135deg,#6b4a35 0%,#8a6148 55%,#a5714f 100%);color:#fff;padding:66px 0 76px;position:relative;overflow:hidden;}
+.hero::after{content:"";position:absolute;right:-70px;top:-50px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(224,168,60,.4),transparent 70%);}
+.hero .container{position:relative;z-index:2;}
+.hero .kicker{display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);padding:5px 14px;border-radius:20px;font-size:13px;letter-spacing:1px;margin-bottom:18px;}
+.hero h1{font-size:44px;line-height:1.22;font-weight:900;letter-spacing:1px;margin-bottom:10px;}
+.hero h1 .gold{color:var(--amber);}
+.hero .tagline{font-size:19px;color:#f0e4d7;max-width:560px;margin-bottom:12px;}
+.hero .slogan{font-size:17px;color:var(--amber);font-weight:700;margin-bottom:30px;}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap;}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 26px;border-radius:28px;font-weight:700;font-size:15px;transition:.2s;cursor:pointer;}
+.btn-primary{background:var(--coral);color:#fff;box-shadow:0 6px 16px rgba(224,118,63,.4);}
+.btn-primary:hover{background:var(--coral2);transform:translateY(-2px);}
+.btn-ghost{background:transparent;border:1.5px solid rgba(255,255,255,.55);color:#fff;}
+.btn-ghost:hover{background:rgba(255,255,255,.14);}
+.hero-stats{display:flex;gap:38px;margin-top:42px;flex-wrap:wrap;}
+.hero-stats .stat b{display:block;font-size:28px;font-weight:800;}
+.hero-stats .stat span{font-size:13px;color:#e3d2c1;}
+
+section{padding:60px 0;}
+.sec-head{text-align:center;margin-bottom:36px;}
+.sec-head .eyebrow{color:var(--coral);font-weight:700;letter-spacing:2px;font-size:13px;}
+.sec-head h2{font-size:32px;font-weight:800;color:var(--coffee);margin:6px 0 10px;}
+.sec-head p{color:var(--muted);max-width:660px;margin:0 auto;}
+
+.filters{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:32px;}
+.filters button{border:1.5px solid var(--line);background:#fff;color:var(--ink);padding:8px 18px;border-radius:22px;font-size:14px;font-weight:600;cursor:pointer;transition:.15s;}
+.filters button:hover{border-color:var(--coral);color:var(--coral);}
+.filters button.active{background:var(--coffee);border-color:var(--coffee);color:#fff;}
+
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+.card{background:var(--card);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);transition:.25s;display:flex;flex-direction:column;border:1px solid var(--line);}
+.card:hover{transform:translateY(-6px);box-shadow:0 12px 30px rgba(107,74,53,.16);}
+.card .thumb{position:relative;height:210px;overflow:hidden;background:#efe6da;}
+.card .thumb img{width:100%;height:100%;object-fit:cover;transition:.4s;}
+.card:hover .thumb img{transform:scale(1.06);}
+.card .type-tag{position:absolute;top:12px;left:12px;background:rgba(107,74,53,.9);color:#fff;font-size:12px;padding:4px 11px;border-radius:14px;font-weight:600;}
+.card .zone-tag{position:absolute;top:12px;right:12px;background:var(--coral);color:#fff;font-size:12px;padding:4px 11px;border-radius:14px;font-weight:700;}
+.card .body{padding:18px 18px 20px;display:flex;flex-direction:column;flex:1;}
+.card .name{font-size:17px;font-weight:800;color:var(--ink);margin-bottom:6px;line-height:1.35;min-height:46px;}
+.card .price{font-size:24px;font-weight:900;color:var(--coral);margin-bottom:10px;}
+.card .price small{font-size:14px;font-weight:600;color:var(--muted);}
+.card .specs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;}
+.card .specs span{background:#f8f0e4;color:#6b5644;font-size:13px;padding:4px 11px;border-radius:8px;font-weight:600;}
+.card .meta{font-size:13px;color:var(--muted);margin-bottom:14px;line-height:1.5;}
+.card .meta .addr{display:block;}
+.card .meta .no{display:block;color:#b3a495;font-size:12px;margin-top:2px;}
+.card .card-actions{margin-top:auto;display:flex;gap:10px;}
+.card .card-actions a{flex:1;text-align:center;padding:10px 0;border-radius:24px;font-weight:700;font-size:14px;transition:.15s;}
+.card .card-actions .line{background:var(--coffee);color:#fff;}
+.card .card-actions .line:hover{background:var(--coffee2);}
+.card .card-actions .tel{background:#f8f0e4;color:var(--coffee);}
+.card .card-actions .tel:hover{background:#efe4d3;}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:50px 0;font-size:16px;}
+
+.price-wrap{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;}
+.price-toolbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:20px 22px;border-bottom:1px solid var(--line);}
+.price-toolbar label{font-weight:700;color:var(--coffee);font-size:14px;}
+.price-toolbar select{padding:9px 14px;border:1.5px solid var(--line);border-radius:10px;font-size:14px;color:var(--ink);background:#fff;cursor:pointer;}
+.stat-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding:22px;}
+.stat-card{background:var(--cream);border-radius:12px;padding:18px;text-align:center;}
+.stat-card .v{font-size:26px;font-weight:900;color:var(--coral);}
+.stat-card .l{font-size:13px;color:var(--muted);margin-top:3px;}
+.price-note{padding:0 22px 8px;font-size:12px;color:#b3a495;}
+.tx-table{padding:0 22px 22px;max-height:460px;overflow:auto;}
+.tx-table table{width:100%;border-collapse:collapse;font-size:13px;}
+.tx-table th{position:sticky;top:0;background:#f8f0e4;color:#6b5644;text-align:left;padding:10px 8px;font-weight:700;white-space:nowrap;}
+.tx-table td{padding:9px 8px;border-bottom:1px solid #f4ecdf;color:var(--ink);}
+.tx-table tr:hover td{background:#fdfaf4;}
+
+.survey{background:linear-gradient(135deg,#6b4a35,#8a6148);color:#fff;}
+.survey .sec-head h2{color:#fff;}
+.survey .sec-head p{color:#e3d2c1;}
+.survey-box{max-width:640px;margin:0 auto;text-align:center;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);border-radius:var(--radius);padding:38px;}
+.survey-box h3{font-size:22px;margin-bottom:12px;}
+.survey-box p{color:#e8d9c9;margin-bottom:24px;}
+.survey-box .steps{display:flex;justify-content:center;gap:26px;margin-bottom:28px;flex-wrap:wrap;}
+.survey-box .steps .s{text-align:center;}
+.survey-box .steps .s b{display:block;font-size:26px;color:var(--amber);}
+.survey-box .steps .s span{font-size:13px;color:#e3d2c1;}
+
+.about{background:#fff;}
+.about-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:46px;align-items:center;}
+.about .portrait{background:linear-gradient(135deg,var(--coffee),var(--coffee2));border-radius:var(--radius);padding:38px;color:#fff;text-align:center;box-shadow:var(--shadow);}
+.about .portrait .avatar{width:108px;height:108px;border-radius:50%;background:var(--coral);margin:0 auto 16px;display:flex;align-items:center;justify-content:center;font-size:42px;font-weight:900;color:#fff;}
+.about .portrait h3{font-size:24px;margin-bottom:4px;}
+.about .portrait .role{color:#e3d2c1;font-size:14px;margin-bottom:16px;}
+.about .portrait .quote{font-size:15px;color:var(--amber);font-weight:600;line-height:1.6;}
+.about .points{display:flex;flex-direction:column;gap:20px;}
+.about .point{display:flex;gap:16px;align-items:flex-start;}
+.about .point .ic{flex-shrink:0;width:46px;height:46px;border-radius:12px;background:#fceee2;color:var(--coral);display:flex;align-items:center;justify-content:center;font-size:20px;}
+.about .point h4{font-size:17px;color:var(--coffee);margin-bottom:3px;}
+.about .point p{font-size:14px;color:var(--muted);}
+
+.contact{background:linear-gradient(135deg,var(--coffee),var(--coffee2));color:#fff;}
+.contact .sec-head h2{color:#fff;}
+.contact .sec-head p{color:#e3d2c1;}
+.contact-card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:var(--radius);padding:36px;max-width:680px;margin:0 auto;text-align:center;}
+.contact-card .cta-line{font-size:20px;font-weight:800;color:var(--amber);margin-bottom:22px;}
+.contact-rows{display:grid;gap:11px;text-align:left;margin-bottom:26px;}
+.contact-rows .row{display:flex;justify-content:space-between;gap:16px;padding:11px 16px;background:rgba(255,255,255,.05);border-radius:10px;font-size:15px;}
+.contact-rows .row .k{color:#d9c4b0;flex-shrink:0;}
+.contact-rows .row .v{font-weight:600;text-align:right;}
+.contact-rows .row .v a{color:var(--amber);}
+.contact-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;}
+
+footer{background:#5a3e2d;color:#cdb9a6;text-align:center;padding:28px 0;font-size:13px;}
+footer .disc{color:#9c8674;margin-top:6px;font-size:12px;}
+
+@media(max-width:900px){
+  .grid{grid-template-columns:repeat(2,1fr);}
+  .about-grid{grid-template-columns:1fr;gap:30px;}
+  .stat-cards{grid-template-columns:repeat(3,1fr);}
+  .hero h1{font-size:34px;}
+}
+@media(max-width:600px){
+  .grid{grid-template-columns:1fr;}
+  .nav-links a:not(.nav-cta){display:none;}
+  .hero h1{font-size:28px;}
+  .stat-cards{grid-template-columns:1fr;}
+  .contact-rows .row{flex-direction:column;gap:4px;}
+  .contact-rows .row .v{text-align:left;}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <a href="#top" class="logo">
+      <span class="badge">樂</span>
+      <span>樂咖 周宏昇<small>永慶不動產-市政中心店</small></span>
+    </a>
+    <nav class="nav-links">
+      <a href="#objects">精選物件</a>
+      <a href="#price">實價行情</a>
+      <a href="#survey">買房問卷</a>
+      <a href="#about">關於樂咖</a>
+      <a href="#contact" class="nav-cta">LINE 洽詢</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="container">
+    <span class="kicker">🏠 台中在地房仲 · 誠信服務</span>
+    <h1>顧客的事就是我的事<br><span class="gold">誠信是王道</span></h1>
+    <p class="tagline">台中市政中心加盟店 周宏昇（樂咖）——買房、賣房、土地，交給最在乎你的一咖。</p>
+    <p class="slogan">💎 招牌動作：拍胸比讚，說到做到</p>
+    <div class="hero-btns">
+      <a href="#objects" class="btn btn-primary">🏘️ 看精選物件</a>
+      <a href="#price" class="btn btn-ghost">📊 查實價行情</a>
+      <a href="#contact" class="btn btn-ghost">📞 聯絡我</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><b>誠信</b><span>經營第一原則</span></div>
+      <div class="stat"><b>台中</b><span>在地深耕服務</span></div>
+      <div class="stat"><b>全類型</b><span>大樓·透天·建地</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="objects">
+  <div class="container">
+    <div class="sec-head">
+      <div class="eyebrow">精選物件</div>
+      <h2>目前在售好房</h2>
+      <p>以下物件皆為本週在售，價格、格局、編號齊全，歡迎點選 LINE 或來電預約看房。</p>
+    </div>
+    <div class="filters" id="filters">
+      <button class="active" data-zone="全部">全部</button>
+      <button data-zone="西屯區">西屯區</button>
+      <button data-zone="北屯區">北屯區</button>
+      <button data-zone="西區">西區</button>
+      <button data-zone="東區">東區</button>
+      <button data-zone="太平區">太平區</button>
+      <button data-zone="潭子區">潭子區</button>
+      <button data-zone="建地">建地</button>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section id="price">
+  <div class="container">
+    <div class="sec-head">
+      <div class="eyebrow">實價登錄行情</div>
+      <h2>台中各區成交行情</h2>
+      <p>資料取自內政部實價登錄（近 6 個月），讓你買得安心、賣得有憑據。</p>
+    </div>
+    <div class="price-wrap">
+      <div class="price-toolbar">
+        <label for="district">選擇行政區：</label>
+        <select id="district"></select>
+      </div>
+      <div class="stat-cards" id="statCards"></div>
+      <div class="price-note" id="priceNote">資料來源：內政部實價登錄（近 6 個月，約 2 週延遲）</div>
+      <div class="tx-table" id="txTable"></div>
+    </div>
+  </div>
+</section>
+
+<section class="survey" id="survey">
+  <div class="container">
+    <div class="sec-head">
+      <div class="eyebrow" style="color:var(--amber);">買房需求問卷</div>
+      <h2>把你的需求告訴我</h2>
+      <p>填寫 1 分鐘，我幫你精準配對適合的物件，省下到處看房的時間。</p>
+    </div>
+    <div class="survey-box">
+      <h3>🏠 買房需求一對一服務</h3>
+      <p>預算、區域、格局、坪數……填好需求，樂咖親自幫你挑好房。</p>
+      <div class="steps">
+        <div class="s"><b>1</b><span>填寫需求</span></div>
+        <div class="s"><b>2</b><span>小馬通知我</span></div>
+        <div class="s"><b>3</b><span>專人為你配對</span></div>
+      </div>
+      <a href="https://totohs2002-hub.github.io/問卷/" target="_blank" class="btn btn-primary">📝 填寫買房需求問卷</a>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="container about-grid">
+    <div class="portrait">
+      <div class="avatar">樂</div>
+      <h3>周宏昇（樂咖）</h3>
+      <div class="role">永慶不動產-市政中心店 營業員</div>
+      <div class="quote">「顧客的事就是我的事，<br>誠信是王道。」<br>—— 拍胸比讚，說到做到</div>
+    </div>
+    <div class="points">
+      <div class="point"><div class="ic">🤝</div><div><h4>誠信第一</h4><p>每一筆交易公開透明，行情、瑕疵、條件說清楚講明白，不話術、不硬推。</p></div></div>
+      <div class="point"><div class="ic">📍</div><div><h4>台中在地深耕</h4><p>熟悉西屯、北屯、太平、潭子各大生活圈，帶你買到真正適合的家。</p></div></div>
+      <div class="point"><div class="ic">📊</div><div><h4>行情有憑有據</h4><p>提供內政部實價登錄行情比對，讓你看得到、信得過的價格。</p></div></div>
+      <div class="point"><div class="ic">🏠</div><div><h4>全類型服務</h4><p>大樓、透天、店面、建地皆可處理，買賣、租賃、土地開發一站到位。</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="container">
+    <div class="sec-head">
+      <div class="eyebrow" style="color:var(--amber);">聯絡樂咖</div>
+      <h2>想看哪個物件？直接找我</h2>
+      <p>留言、私訊、來電都可以，最快當天回覆。</p>
+    </div>
+    <div class="contact-card">
+      <div class="cta-line">💎 一通電話，誠信服務到家 💎</div>
+      <div class="contact-rows">
+        <div class="row"><span class="k">店名</span><span class="v">永慶不動產-市政中心店</span></div>
+        <div class="row"><span class="k">經紀業</span><span class="v">光陽房屋仲介企業有限公司</span></div>
+        <div class="row"><span class="k">營業員</span><span class="v">周宏昇 (110)登字第405361號</span></div>
+        <div class="row"><span class="k">電話</span><span class="v"><a href="tel:0936321283">0936-321-283</a></span></div>
+        <div class="row"><span class="k">LINE</span><span class="v"><a href="https://line.me/ti/p/james.cho">james.cho</a></span></div>
+        <div class="row"><span class="k">經紀人</span><span class="v">吳癸森 (102)中市經紀字第00062號</span></div>
+      </div>
+      <div class="contact-btns">
+        <a href="https://line.me/ti/p/james.cho" class="btn btn-primary">💬 加 LINE 洽詢</a>
+        <a href="tel:0936321283" class="btn btn-ghost" style="border-color:#e3d2c1;color:#fff;">📞 0936-321-283</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div>© 2026 樂咖周宏昇 · 永慶不動產-市政中心店</div>
+    <div class="disc">本站物件資訊以現場與不動產說明書為準；實價行情資料來源為內政部實價登錄，僅供參考，實際價格以成交為準。</div>
+  </div>
+</footer>
+
+<script>
+const objects = [
+  {no:'0307462', name:'水湳12米面寬住二建地', price:'2,838萬', n:2838, ping:'地坪 41.75 坪', layout:'住二建地', zone:'西屯區', type:'建地', addr:'台中市西屯區皇城街', img:'images/img1.jpg'},
+  {no:'0161380', name:'國聚之丘三房高樓視野戶', price:'1,988萬', n:1988, ping:'48.32 坪', layout:'3房2廳2衛', zone:'北屯區', type:'大樓', addr:'台中市北屯區梅川南街', img:'images/img3.jpg'},
+  {no:'0161393', name:'東區泓瑞拉拉漾全新3房平車邊間', price:'1,868萬', n:1868, ping:'43.95 坪', layout:'3房2廳2衛', zone:'東區', type:'大樓', addr:'台中市東區東英三街', img:'images/img10.jpg'},
+  {no:'0949448', name:'大鵬新城逢甲生活圈三房', price:'1,575萬', n:1575, ping:'56.57 坪', layout:'3房2廳2衛', zone:'西屯區', type:'大樓', addr:'台中市西屯區逢大路', img:'images/img2.jpg'},
+  {no:'1956105', name:'順天豐華洲際漢神高樓景觀兩房', price:'1,488萬', n:1488, ping:'36.81 坪', layout:'2房2廳1衛', zone:'潭子區', type:'大樓', addr:'台中市潭子區潭富路二段', img:'images/img7.jpg'},
+  {no:'1956104', name:'公益向上五期大坪數頂樓宅', price:'1,188萬', n:1188, ping:'44.70 坪', layout:'2房2廳2衛', zone:'西區', type:'華廈', addr:'台中市西區大同街', img:'images/img4.jpg'},
+  {no:'0181806', name:'太平臨路精美透天', price:'1,058萬', n:1058, ping:'23.47 坪', layout:'4房2廳3衛', zone:'太平區', type:'透天', addr:'台中市太平區德興街', img:'images/img6.jpg'},
+  {no:'0181804', name:'富寶富堂三房', price:'1,038萬', n:1038, ping:'39.09 坪', layout:'3房2廳3衛', zone:'太平區', type:'大樓', addr:'台中市太平區鵬儀路', img:'images/img9.jpg'},
+  {no:'1902569', name:'北太平三房平車次頂戶', price:'998萬', n:998, ping:'37.57 坪', layout:'3房2廳2衛', zone:'太平區', type:'華廈', addr:'台中市太平區溪洲路', img:'images/img5.jpg'},
+  {no:'0161383', name:'太平東平商圈裝潢電梯美三房', price:'758萬', n:758, ping:'45.51 坪', layout:'3房2廳2衛', zone:'太平區', type:'華廈', addr:'台中市太平區中和街', img:'images/img8.jpg'},
+];
+
+const grid = document.getElementById('grid');
+const filters = document.getElementById('filters');
+let curZone = '全部';
+function renderObjects(){
+  const list = objects.filter(o => curZone === '全部' ? true : (curZone === '建地' ? o.type === '建地' : o.zone === curZone));
+  if(!list.length){ grid.innerHTML = '<div class="empty">此分類暫無物件，歡迎 LINE 洽詢更多案件。</div>'; return; }
+  grid.innerHTML = list.map(o => `
+    <div class="card">
+      <div class="thumb">
+        <span class="type-tag">${o.type}</span><span class="zone-tag">${o.zone}</span>
+        <img src="${o.img}" alt="${o.name}" loading="lazy" onerror="this.style.display='none'">
+      </div>
+      <div class="body">
+        <div class="name">${o.name}</div>
+        <div class="price">${o.price}<small> 總價</small></div>
+        <div class="specs"><span>${o.ping}</span><span>${o.layout}</span></div>
+        <div class="meta"><span class="addr">📍 ${o.addr}</span><span class="no">物件編號 ${o.no}</span></div>
+        <div class="card-actions">
+          <a class="line" href="https://line.me/ti/p/james.cho" target="_blank">LINE 洽詢</a>
+          <a class="tel" href="tel:0936321283">來電看房</a>
+        </div>
+      </div>
+    </div>`).join('');
+}
+filters.addEventListener('click', e => {
+  const b = e.target.closest('button'); if(!b) return;
+  curZone = b.dataset.zone;
+  filters.querySelectorAll('button').forEach(x => x.classList.remove('active'));
+  b.classList.add('active');
+  renderObjects();
+});
+renderObjects();
+
+let priceData = null;
+async function loadPrice(){
+  try{ const r = await fetch('price_data.json'); priceData = await r.json(); }
+  catch(e){ priceData = null; }
+  buildDistrictSelect();
+  showPrice('全部');
+}
+function buildDistrictSelect(){
+  const sel = document.getElementById('district');
+  if(!priceData){ sel.innerHTML = '<option>資料載入失敗</option>'; return; }
+  const opts = ['<option value="全部">全部行政區</option>'];
+  priceData.districts.forEach(d => opts.push(`<option value="${d.dist}">${d.dist}</option>`));
+  sel.innerHTML = opts.join('');
+  sel.addEventListener('change', e => showPrice(e.target.value));
+}
+function showPrice(dist){
+  const d = priceData;
+  const cards = document.getElementById('statCards');
+  const table = document.getElementById('txTable');
+  if(!d){ cards.innerHTML = '<div class="empty" style="grid-column:1/-1">實價資料載入中…</div>'; table.innerHTML=''; return; }
+  let stat;
+  if(dist === '全部'){
+    const cnt = d.districts.reduce((s,x)=>s+x.cnt,0);
+    const avgT = Math.round(d.districts.reduce((s,x)=>s+x.avg_total*x.cnt,0) / cnt);
+    const avgU = Math.round(d.districts.reduce((s,x)=>s+x.avg_unit*x.cnt,0) / cnt);
+    stat = {dist:'台中全市', cnt, avg_total:avgT, avg_unit:avgU};
+  } else {
+    stat = d.districts.find(x=>x.dist===dist);
+    if(!stat) stat = {dist, cnt:0, avg_total:'-', avg_unit:'-'};
+  }
+  cards.innerHTML = `
+    <div class="stat-card"><div class="v">${stat.cnt}</div><div class="l">近6個月成交量（筆）</div></div>
+    <div class="stat-card"><div class="v">${stat.avg_total ?? '-'} 萬</div><div class="l">平均總價</div></div>
+    <div class="stat-card"><div class="v">${stat.avg_unit ?? '-'} 萬/坪</div><div class="l">平均單價</div></div>`;
+  const txs = d.transactions.filter(t => dist === '全部' ? true : t.dist === dist);
+  if(!txs.length){ table.innerHTML = '<div class="empty">此區近 6 個月無成交紀錄。</div>'; return; }
+  const rows = txs.slice(0, 80).map(t => `<tr>
+    <td>${t.ym}</td><td>${t.dist}</td><td style="max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${t.addr}</td>
+    <td>${t.btype}</td><td>${t.rooms||'-'}</td><td>${t.ping||'-'} 坪</td>
+    <td><b>${t.total??'-'} 萬</b></td><td>${t.unit??'-'}</td></tr>`).join('');
+  table.innerHTML = `<table><thead><tr><th>年月</th><th>區域</th><th>地址</th><th>型態</th><th>格局</th><th>坪數</th><th>總價</th><th>單價(萬/坪)</th></tr></thead><tbody>${rows}</tbody></table>`;
+}
+loadPrice();
+</script>
+</body>
+</html>
