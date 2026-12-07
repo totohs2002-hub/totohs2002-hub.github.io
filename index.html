@@ -111,6 +111,20 @@ section{padding:60px 0;}
 .tx-table td{padding:9px 8px;border-bottom:1px solid #f4ecdf;color:var(--ink);}
 .tx-table tr:hover td{background:#fdfaf4;}
 
+.weekly{background:#fff;}
+.week-highlights{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-bottom:26px;}
+.hl-card{background:var(--cream);border:1px solid var(--line);border-radius:14px;padding:20px;}
+.hl-card .n{display:inline-flex;width:28px;height:28px;border-radius:50%;background:var(--coral);color:#fff;align-items:center;justify-content:center;font-weight:800;font-size:14px;margin-bottom:10px;}
+.hl-card h4{font-size:16px;color:var(--coffee);margin-bottom:6px;}
+.hl-card p{font-size:14px;color:var(--muted);line-height:1.6;}
+.week-market{background:var(--cream);border-radius:14px;padding:20px 24px;margin-bottom:18px;}
+.week-market h4{font-size:15px;color:var(--coffee);margin-bottom:8px;}
+.week-market ul{list-style:none;}
+.week-market li{font-size:14px;color:var(--muted);padding:4px 0;padding-left:18px;position:relative;}
+.week-market li::before{content:"▸";position:absolute;left:0;color:var(--coral);}
+.week-outlook{background:linear-gradient(135deg,var(--coffee),var(--coffee2));color:#fff;border-radius:14px;padding:20px 24px;font-size:15px;font-weight:600;text-align:center;}
+.week-outlook .lbl{display:block;font-size:12px;color:var(--amber);letter-spacing:2px;margin-bottom:6px;}
+
 .survey{background:linear-gradient(135deg,#6b4a35,#8a6148);color:#fff;}
 .survey .sec-head h2{color:#fff;}
 .survey .sec-head p{color:#e3d2c1;}
@@ -177,6 +191,7 @@ footer .disc{color:#9c8674;margin-top:6px;font-size:12px;}
     <nav class="nav-links">
       <a href="#objects">精選物件</a>
       <a href="#price">實價行情</a>
+      <a href="#weekly">房市摘要</a>
       <a href="#survey">買房問卷</a>
       <a href="#about">關於樂咖</a>
       <a href="#contact" class="nav-cta">LINE 洽詢</a>
@@ -236,6 +251,19 @@ footer .disc{color:#9c8674;margin-top:6px;font-size:12px;}
       <div class="price-note" id="priceNote">資料來源：內政部實價登錄（近 6 個月，約 2 週延遲）</div>
       <div class="tx-table" id="txTable"></div>
     </div>
+  </div>
+</section>
+
+<section class="weekly" id="weekly">
+  <div class="container">
+    <div class="sec-head">
+      <div class="eyebrow">每週房市摘要</div>
+      <h2>本週房市焦點</h2>
+      <p id="weekRange"></p>
+    </div>
+    <div class="week-highlights" id="hlGrid"></div>
+    <div class="week-market" id="weekMarket"></div>
+    <div class="week-outlook" id="weekOutlook"></div>
   </div>
 </section>
 
@@ -415,6 +443,20 @@ function showPrice(dist){
   table.innerHTML = `<table><thead><tr><th>年月</th><th>區域</th><th>地址</th><th>型態</th><th>格局</th><th>坪數</th><th>總價</th><th>單價(萬/坪)</th></tr></thead><tbody>${rows}</tbody></table>`;
 }
 loadPrice();
+
+async function loadWeekly(){
+  const el = document.getElementById('weekly');
+  try{
+    const r = await fetch('weekly_data.json');
+    const d = await r.json();
+    document.getElementById('weekRange').textContent = `${d.week}（${d.range}）`;
+    document.getElementById('hlGrid').innerHTML = d.highlights.map((h,i)=>`
+      <div class="hl-card"><span class="n">${i+1}</span><h4>${h.title}</h4><p>${h.detail}</p></div>`).join('');
+    document.getElementById('weekMarket').innerHTML = '<h4>📉 市場動態</h4><ul>' + d.market.map(m=>`<li>${m}</li>`).join('') + '</ul>';
+    document.getElementById('weekOutlook').innerHTML = '<span class="lbl">🔮 展望</span>' + d.outlook;
+  }catch(e){ el.style.display = 'none'; }
+}
+loadWeekly();
 </script>
 </body>
 </html>
