@@ -419,10 +419,10 @@ function renderObjects(){
   grid.innerHTML = list.map(o => {
     const ping = o.ping ? `<span>${o.ping} 坪</span>` : '';
     const layout = o.layout ? `<span>${o.layout}</span>` : '';
-    return `<div class="card">
+    return `<div class="card" data-oname="${esc(o.name)}" data-ono="${esc(o.no)}">
       <div class="thumb">
         <span class="type-tag">${o.type||'物件'}</span><span class="zone-tag">${o.zone||''}</span>
-        <img src="${o.img}" alt="${o.name}" loading="lazy" onerror="this.style.display='none'">
+        <img src="${o.img}" alt="${esc(o.name)}" loading="lazy" onerror="this.style.display='none'">
       </div>
       <div class="body">
         <div class="name">${o.name}</div>
@@ -430,8 +430,8 @@ function renderObjects(){
         <div class="specs">${ping}${layout}</div>
         <div class="meta"><span class="addr">📍 ${o.addr||''}</span><span class="no">物件編號 ${o.no}</span></div>
         <div class="card-actions">
-          <a class="line" href="https://line.me/ti/p/james.cho" target="_blank">LINE 洽詢</a>
-          <a class="tel" href="tel:0936321283">來電看房</a>
+          <a class="line" data-act="line" href="https://line.me/ti/p/james.cho" target="_blank">LINE 洽詢</a>
+          <a class="tel" data-act="tel" href="tel:0936321283">來電看房</a>
         </div>
       </div>
     </div>`;
@@ -439,6 +439,16 @@ function renderObjects(){
   more.style.display = filtered.length > shown ? 'inline-block' : 'none';
   more.textContent = `顯示更多（還有 ${filtered.length - shown} 筆）`;
 }
+function esc(s){ return String(s||'').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+grid.addEventListener('click', e => {
+  const btn = e.target.closest('[data-act]');
+  if(!btn) return;
+  const card = btn.closest('.card');
+  const name = card ? card.dataset.oname : '';
+  const no = card ? card.dataset.ono : '';
+  const action = btn.dataset.act === 'line' ? 'object_line' : 'object_call';
+  if (typeof gtag === 'function') gtag('event', action, { object_name: name, object_no: no });
+});
 document.getElementById('search').addEventListener('input', e => { curSearch = e.target.value.trim(); applyFilter(); });
 document.getElementById('zoneSel').addEventListener('change', e => { curZone = e.target.value; applyFilter(); });
 document.getElementById('typeSel').addEventListener('change', e => { curType = e.target.value; applyFilter(); });
