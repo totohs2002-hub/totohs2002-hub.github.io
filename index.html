@@ -131,6 +131,13 @@ section{padding:60px 0;}
 .card .card-actions .line:hover{background:var(--coffee2);}
 .card .card-actions .tel{background:#f8f0e4;color:var(--coffee);}
 .card .card-actions .tel:hover{background:#efe4d3;}
+.card .card-actions .vid{background:var(--coral);color:#fff;}
+.card .card-actions .vid:hover{background:#c9652f;}
+.video-modal{position:fixed;inset:0;background:rgba(0,0,0,.78);display:none;align-items:center;justify-content:center;z-index:1000;padding:20px;}
+.video-modal.show{display:flex;}
+.video-modal .box{position:relative;width:min(92vw,760px);background:#fff;border-radius:14px;padding:14px;}
+.video-modal .box iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:10px;background:#000;}
+.video-modal .close{position:absolute;top:-15px;right:-15px;width:38px;height:38px;border-radius:50%;background:var(--coral);color:#fff;border:none;font-size:22px;line-height:1;cursor:pointer;font-weight:700;box-shadow:0 2px 8px rgba(0,0,0,.3);}
 .empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:50px 0;font-size:16px;}
 
 .price-wrap{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;}
@@ -419,6 +426,7 @@ function renderObjects(){
   grid.innerHTML = list.map(o => {
     const ping = o.ping ? `<span>${o.ping} 坪</span>` : '';
     const layout = o.layout ? `<span>${o.layout}</span>` : '';
+    const videoBtn = o.video ? `<a class="vid" data-act="video" data-video="${esc(o.video)}">▶ 看影片</a>` : '';
     return `<div class="card" data-oname="${esc(o.name)}" data-ono="${esc(o.no)}">
       <div class="thumb">
         <span class="type-tag">${o.type||'物件'}</span><span class="zone-tag">${o.zone||''}</span>
@@ -430,6 +438,7 @@ function renderObjects(){
         <div class="specs">${ping}${layout}</div>
         <div class="meta"><span class="addr">📍 ${o.addr||''}</span><span class="no">物件編號 ${o.no}</span></div>
         <div class="card-actions">
+          ${videoBtn}
           <a class="line" data-act="line" href="https://line.me/ti/p/james.cho" target="_blank">LINE 洽詢</a>
           <a class="tel" data-act="tel" href="tel:0936321283">來電看房</a>
         </div>
@@ -446,6 +455,7 @@ grid.addEventListener('click', e => {
   const card = btn.closest('.card');
   const name = card ? card.dataset.oname : '';
   const no = card ? card.dataset.ono : '';
+  if(btn.dataset.act === 'video'){ openVideo(btn.dataset.video); return; }
   const action = btn.dataset.act === 'line' ? 'object_line' : 'object_call';
   if (typeof gtag === 'function') gtag('event', action, { object_name: name, object_no: no });
 });
@@ -512,6 +522,27 @@ async function loadWeekly(){
   }catch(e){ el.style.display = 'none'; }
 }
 loadWeekly();
+
+// 影片彈窗
+function openVideo(src){
+  const m = String(src||'').match(/(?:v=|youtu\.be\/)([\w-]{11})/);
+  const embed = m ? `https://www.youtube.com/embed/${m[1]}?autoplay=1` : src;
+  document.getElementById('videoFrame').src = embed;
+  document.getElementById('videoModal').classList.add('show');
+}
+function closeVideo(){
+  document.getElementById('videoModal').classList.remove('show');
+  document.getElementById('videoFrame').src = '';
+}
+document.getElementById('videoModal').addEventListener('click', e => {
+  if(e.target === e.currentTarget) closeVideo();
+});
 </script>
+<div class="video-modal" id="videoModal">
+  <div class="box">
+    <button class="close" onclick="closeVideo()" aria-label="關閉">×</button>
+    <iframe id="videoFrame" src="" title="物件影片" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+  </div>
+</div>
 </body>
 </html>
