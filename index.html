@@ -152,6 +152,9 @@ section{padding:60px 0;}
 .vid-card .vbody{padding:14px 16px;}
 .vid-card .vcat{font-size:12px;color:var(--coral);font-weight:700;margin-bottom:4px;}
 .vid-card .vtitle{font-size:15px;font-weight:700;color:var(--ink);line-height:1.4;}
+.dual-col{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:start;}
+.col-title{font-size:18px;font-weight:800;color:var(--coffee);margin-bottom:16px;display:flex;align-items:center;gap:8px;}
+@media(max-width:900px){.dual-col{grid-template-columns:1fr;}}
 .empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:50px 0;font-size:16px;}
 
 .price-wrap{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;}
@@ -255,9 +258,8 @@ footer .disc{color:#9c8674;margin-top:6px;font-size:12px;}
       <span>樂咖 周宏昇<small>永慶不動產-市政中心店</small></span>
     </a>
     <nav class="nav-links">
-      <a href="#weekly">房市摘要</a>
+      <a href="#weekly">房市影音</a>
       <a href="#objects">精選物件</a>
-      <a href="#videos">影音區</a>
       <a href="#price">實價行情</a>
       <a href="#survey">買房問卷</a>
       <a href="#about">關於樂咖</a>
@@ -288,13 +290,23 @@ footer .disc{color:#9c8674;margin-top:6px;font-size:12px;}
 <section class="weekly" id="weekly">
   <div class="container">
     <div class="sec-head">
-      <div class="eyebrow">每週房市摘要</div>
-      <h2>本週房市焦點</h2>
+      <div class="eyebrow">房市影音</div>
+      <h2>本週焦點 & 樂咖開講</h2>
       <p id="weekRange"></p>
     </div>
-    <div class="week-highlights" id="hlGrid"></div>
-    <div class="week-market" id="weekMarket"></div>
-    <div class="week-outlook" id="weekOutlook"></div>
+    <div class="dual-col">
+      <div class="col-video">
+        <div class="col-title">🎬 樂咖開講</div>
+        <div class="vid-tabs" id="vidTabs"></div>
+        <div class="vid-grid" id="vidGrid"></div>
+      </div>
+      <div class="col-weekly">
+        <div class="col-title">📰 本週房市焦點</div>
+        <div class="week-highlights" id="hlGrid"></div>
+        <div class="week-market" id="weekMarket"></div>
+        <div class="week-outlook" id="weekOutlook"></div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -312,18 +324,6 @@ footer .disc{color:#9c8674;margin-top:6px;font-size:12px;}
     </div>
     <div class="grid" id="grid"></div>
     <div class="more-wrap"><button class="more-btn" id="moreBtn" style="display:none;">顯示更多</button></div>
-  </div>
-</section>
-
-<section id="videos">
-  <div class="container">
-    <div class="sec-head">
-      <div class="eyebrow">影音區</div>
-      <h2>樂咖開講 · 買房賣房一次搞懂</h2>
-      <p>買房30問、賣房30問，以及房市週報影片——讓樂咖用一支影片，把房事說清楚。</p>
-    </div>
-    <div class="vid-tabs" id="vidTabs"></div>
-    <div class="vid-grid" id="vidGrid"></div>
   </div>
 </section>
 
