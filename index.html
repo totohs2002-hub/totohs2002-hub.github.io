@@ -138,6 +138,20 @@ section{padding:60px 0;}
 .video-modal .box{position:relative;width:min(92vw,760px);background:#fff;border-radius:14px;padding:14px;}
 .video-modal .box iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:10px;background:#000;}
 .video-modal .close{position:absolute;top:-15px;right:-15px;width:38px;height:38px;border-radius:50%;background:var(--coral);color:#fff;border:none;font-size:22px;line-height:1;cursor:pointer;font-weight:700;box-shadow:0 2px 8px rgba(0,0,0,.3);}
+.vid-tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px;}
+.vid-tab{padding:8px 18px;border-radius:20px;border:1px solid var(--line);background:var(--card);color:var(--muted);cursor:pointer;font-weight:600;font-size:14px;transition:.15s;}
+.vid-tab:hover{border-color:var(--coral);color:var(--coral);}
+.vid-tab.active{background:var(--coral);color:#fff;border-color:var(--coral);}
+.vid-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px;}
+.vid-card{background:var(--card);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);cursor:pointer;transition:.25s;border:1px solid var(--line);}
+.vid-card:hover{transform:translateY(-5px);box-shadow:0 12px 28px rgba(107,74,53,.18);}
+.vid-card .vthumb{position:relative;aspect-ratio:16/9;overflow:hidden;background:#efe6da;}
+.vid-card .vthumb img{width:100%;height:100%;object-fit:cover;}
+.vid-card .vthumb .play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.15);}
+.vid-card .vthumb .play span{width:60px;height:60px;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;font-size:26px;display:flex;align-items:center;justify-content:center;}
+.vid-card .vbody{padding:14px 16px;}
+.vid-card .vcat{font-size:12px;color:var(--coral);font-weight:700;margin-bottom:4px;}
+.vid-card .vtitle{font-size:15px;font-weight:700;color:var(--ink);line-height:1.4;}
 .empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:50px 0;font-size:16px;}
 
 .price-wrap{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;}
@@ -243,6 +257,7 @@ footer .disc{color:#9c8674;margin-top:6px;font-size:12px;}
     <nav class="nav-links">
       <a href="#weekly">房市摘要</a>
       <a href="#objects">精選物件</a>
+      <a href="#videos">影音區</a>
       <a href="#price">實價行情</a>
       <a href="#survey">買房問卷</a>
       <a href="#about">關於樂咖</a>
@@ -297,6 +312,18 @@ footer .disc{color:#9c8674;margin-top:6px;font-size:12px;}
     </div>
     <div class="grid" id="grid"></div>
     <div class="more-wrap"><button class="more-btn" id="moreBtn" style="display:none;">顯示更多</button></div>
+  </div>
+</section>
+
+<section id="videos">
+  <div class="container">
+    <div class="sec-head">
+      <div class="eyebrow">影音區</div>
+      <h2>樂咖開講 · 買房賣房一次搞懂</h2>
+      <p>買房30問、賣房30問，以及房市週報影片——讓樂咖用一支影片，把房事說清楚。</p>
+    </div>
+    <div class="vid-tabs" id="vidTabs"></div>
+    <div class="vid-grid" id="vidGrid"></div>
   </div>
 </section>
 
@@ -522,6 +549,52 @@ async function loadWeekly(){
   }catch(e){ el.style.display = 'none'; }
 }
 loadWeekly();
+
+// 影音區
+let videos = [];
+let curCat = 'all';
+async function loadVideos(){
+  try{ const r = await fetch('videos_data.json'); const d = await r.json(); videos = d.videos || []; buildVidTabs(d.categories || []); renderVideos(); }
+  catch(e){ document.getElementById('vidGrid').innerHTML = '<div class="empty">影音整理中，敬請期待。</div>'; }
+}
+function buildVidTabs(cats){
+  const tabs = document.getElementById('vidTabs');
+  const all = ['<span class="vid-tab active" data-cat="all">全部</span>'];
+  cats.forEach(c => all.push(`<span class="vid-tab" data-cat="${esc(c)}">${c}</span>`));
+  tabs.innerHTML = all.join('');
+  tabs.addEventListener('click', e => {
+    const t = e.target.closest('.vid-tab');
+    if(!t) return;
+    curCat = t.dataset.cat;
+    tabs.querySelectorAll('.vid-tab').forEach(x=>x.classList.remove('active'));
+    t.classList.add('active');
+    renderVideos();
+  });
+}
+function renderVideos(){
+  const grid = document.getElementById('vidGrid');
+  const list = curCat === 'all' ? videos : videos.filter(v => v.cat === curCat);
+  if(!list.length){ grid.innerHTML = '<div class="empty">此分類尚無影片，敬請期待。</div>'; return; }
+  grid.innerHTML = list.map(v => {
+    const thumb = v.id ? `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg` : (v.thumb || '');
+    return `<div class="vid-card" data-video="${esc(v.id)}" data-title="${esc(v.title)}">
+      <div class="vthumb">
+        ${thumb ? `<img src="${thumb}" alt="${esc(v.title)}" loading="lazy" onerror="this.style.display='none'">` : ''}
+        <div class="play"><span>▶</span></div>
+      </div>
+      <div class="vbody">
+        <div class="vcat">${v.cat||''}</div>
+        <div class="vtitle">${v.title||''}</div>
+      </div>
+    </div>`;
+  }).join('');
+}
+document.getElementById('vidGrid').addEventListener('click', e => {
+  const card = e.target.closest('.vid-card');
+  if(!card) return;
+  openVideo(card.dataset.video);
+});
+loadVideos();
 
 // 影片彈窗
 function openVideo(src){
