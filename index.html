@@ -425,7 +425,7 @@ const grid = document.getElementById('grid');
 function fmtPrice(p){ const n = Number(p); return isNaN(n) ? p : n.toLocaleString(); }
 
 async function loadObjects(){
-  try{ const r = await fetch('objects_data.json'); objects = await r.json(); }
+  try{ const r = await fetch('objects_data.json?v=20261229'); objects = await r.json(); }
   catch(e){ objects = []; }
   buildFilters();
   applyFilter();
@@ -554,7 +554,7 @@ loadWeekly();
 let videos = [];
 let curCat = 'all';
 async function loadVideos(){
-  try{ const r = await fetch('videos_data.json'); const d = await r.json(); videos = d.videos || []; buildVidTabs(d.categories || []); renderVideos(); }
+  try{ const r = await fetch('videos_data.json?v=20261229'); const d = await r.json(); videos = d.videos || []; buildVidTabs(d.categories || []); renderVideos(); }
   catch(e){ document.getElementById('vidGrid').innerHTML = '<div class="empty">影音整理中，敬請期待。</div>'; }
 }
 function buildVidTabs(cats){
